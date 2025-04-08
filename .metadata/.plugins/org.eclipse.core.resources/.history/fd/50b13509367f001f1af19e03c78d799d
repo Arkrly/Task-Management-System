@@ -1,0 +1,32 @@
+package controller;
+
+import dao.UserDao;
+import model.User;
+//import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import java.io.IOException;
+
+public class SignupServlet extends HttpServlet {
+
+    private UserDao userDao;
+
+    @Override
+    public void init() {
+        userDao = new UserDao();
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+        String email = request.getParameter("email");
+
+        User user = new User(username, password, email);
+
+        if (userDao.registerUser(user)) {
+            response.sendRedirect("login.jsp");
+        } else {
+            response.sendRedirect("signup.jsp?error=1");
+        }
+    }
+}

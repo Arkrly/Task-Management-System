@@ -1,0 +1,81 @@
+package controller;
+
+import dao.UserDao;
+import model.User;
+import jakarta.servlet.http.*;
+import jakarta.servlet.ServletException;
+import java.io.IOException;
+
+public class AuthServlet extends HttpServlet {
+
+    private UserDao userDao;
+
+    @Override
+    public void init() throws ServletException {
+        super.init();
+        userDao = new UserDao();
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String action = request.getParameter("action");
+
+        switch (action) {
+            case "login":
+                handleLogin(request, response);
+                break;
+            case "signup":
+                handleSignup(request, response);
+                break;
+            default:
+                response.sendRedirect("login.jsp?error=2"); // Invalid action
+        }
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String action = request.getParameter("action");
+
+        if ("logout".equals(action)) {
+            handleLogout(request, response);
+        } else {
+            response.sendRedirect("login.jsp?error=2"); // Invalid action
+        }
+    }
+
+    private void handleLogin(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+
+        if (userDao.validateLogin(username, password)) {
+            HttpSession session = request.getSession();
+            session.setAttribute("username", username);
+            response.sendRedirect("home.jsp");
+        } else {
+            response.sendRedirect("login.jsp?error=1");
+        }
+    }
+
+    private void handleSignup(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+        String email = request.getParameter("email");
+
+        User user = new User(username, password, email);
+
+        if (userDao.registerUser(user)) {
+            response.sendRedirect("login.jsp");
+        } else {
+            response.sendRedirect("signup.jsp?error=1");
+        }
+    }
+
+    private void handleLogout(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        // Invalidate the session
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+        response.sendRedirect("login.jsp");
+    }
+}

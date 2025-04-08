@@ -1,0 +1,33 @@
+package controller;
+
+import dao.UserDao;
+import jakarta.servlet.http.*;
+import jakarta.servlet.ServletException;
+import java.io.IOException;
+
+public class LoginServlet extends HttpServlet {
+
+    private UserDao userDao;
+
+    @Override
+    public void init() throws ServletException {
+        super.init();
+        userDao = new UserDao();
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+
+        if (userDao.validateLogin(username, password)) {
+            HttpSession session = request.getSession();
+            session.setAttribute("username", username);
+
+
+            response.sendRedirect("home.jsp");
+        } else {
+            response.sendRedirect("login.jsp?error=1");
+        }
+    }
+}
