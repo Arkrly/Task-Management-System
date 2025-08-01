@@ -1,0 +1,92 @@
+// Theme-aware, minimal, and scalable pattern for dashboard
+.task-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background: var(--background, #f8f8f8);
+  padding: 20px;
+  gap: 20px;
+}
+
+.task-card {
+  flex: 1 1 calc(33.33% - 20px);
+  background: var(--card-bg, #fff);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out, background 0.3s, color 0.3s;
+  padding: 0;
+  color: var(--text-primary, #222);
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  .task-details {
+    padding: 20px;
+
+    .task-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--text-primary, #108ee9);
+      margin-bottom: 10px;
+    }
+
+    .task-description {
+      font-size: 14px;
+      color: var(--text-secondary, #555);
+      margin-bottom: 15px;
+    }
+
+    mat-divider {
+      margin: 10px 0;
+    }
+
+    .task-info {
+      display: flex;
+      flex-wrap: wrap;
+
+      .info-row {
+        flex: 0 0 50%;
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+
+        .info-label {
+          font-weight: 500;
+          color: var(--text-secondary, #666);
+          margin-right: 5px;
+        }
+
+        .info-value {
+          font-weight: bold;
+          color: var(--text-primary, #000);
+        }
+      }
+    }
+    .action{
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+
+      .update-button{
+        margin-right: 10px
+      }
+      .view-button{
+        margin-right: 10px;
+      }
+    }
+  }
+}
+
+body.dark-theme {
+  --background: #181a20;
+  --card-bg: #23262f;
+  --text-primary: #f5f7fa;
+  --text-secondary: #aaa;
+}
+body:not(.dark-theme) {
+  --background: #f8f8f8;
+  --card-bg: #fff;
+  --text-primary: #222;
+  --text-secondary: #666;
+}

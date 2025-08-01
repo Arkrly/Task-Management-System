@@ -1,0 +1,59 @@
+<!-- Example component showing Tailwind utilities usage -->
+<div class="min-h-screen p-6">
+  <!-- Header with gradient text -->
+  <div class="text-center mb-12">
+    <h1 class="text-5xl font-bold gradient-text-primary mb-4">
+      Welcome to TaskFlow Pro
+    </h1>
+    <p class="text-xl text-white/80 max-w-2xl mx-auto">
+      Experience the power of modern design with our glassmorphism interface
+    </p>
+  </div>
+
+  <!-- Feature cards grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+    <!-- Card 1 -->
+    <div class="glass-light p-8 hover-lift animate-fade-in-up">
+      <div class="text-4xl mb-4">🚀</div>
+      <h3 class="gradient-text-secondary text-2xl font-semibold mb-4">Fast & Efficient</h3>
+      <p class="text-white/80 leading-relaxed">
+        Streamline your workflow with our lightning-fast task management system.
+      </p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="glass-light p-8 hover-glow animate-fade-in-up" style="animation-delay: 0.2s;">
+      <div class="text-4xl mb-4">🎨</div>
+      <h3 class="gradient-text-primary text-2xl font-semibold mb-4">Beautiful Design</h3>
+      <p class="text-white/80 leading-relaxed">
+        Enjoy a stunning glassmorphism interface that's both modern and functional.
+      </p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="glass-dark p-8 hover-lift animate-fade-in-up" style="animation-delay: 0.4s;">
+      <div class="text-4xl mb-4">⚡</div>
+      <h3 class="gradient-text-secondary text-2xl font-semibold mb-4">Powerful Features</h3>
+      <p class="text-white/80 leading-relaxed">
+        Access advanced features designed to boost your team's productivity.
+      </p>
+    </div>
+  </div>
+
+  <!-- Call to action section -->
+  <div class="text-center mt-16">
+    <div class="glass-light p-8 max-w-2xl mx-auto hover-glow animate-scale-in">
+      <h2 class="gradient-text-primary text-3xl font-bold mb-6">Ready to Get Started?</h2>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button class="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl
+                       font-semibold hover:scale-105 transition-all duration-300 shadow-lg">
+          Start Free Trial
+        </button>
+        <button class="px-8 py-4 glass-dark text-white rounded-xl font-semibold
+                       hover:scale-105 transition-all duration-300 border border-white/20">
+          Learn More
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

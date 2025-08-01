@@ -1,0 +1,129 @@
+<div class="app-container designer-background">
+  <!-- Minimal floating elements -->
+  <div class="designer-shapes">
+    <div class="designer-shape"></div>
+    <div class="designer-shape"></div>
+    <div class="designer-shape"></div>
+    <div class="designer-shape"></div>
+  </div>
+
+  <div class="designer-content">
+    <!-- Top Navigation Bar -->
+    <div *ngIf="!isEmployeeLoggedIn && !isAdminLoggedIn">
+      <nav class="fixed top-0 left-0 right-0 z-50 obsidian-sidebar border-b border-obsidian-700 px-6 py-4">
+        <div class="flex items-center justify-between max-w-7xl mx-auto">
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
+              <mat-icon class="text-white text-lg">task_alt</mat-icon>
+            </div>
+            <span class="text-heading text-xl font-semibold">TaskFlow Pro</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <button
+              mat-button
+              routerLink="/login"
+              routerLinkActive="active"
+              class="btn-secondary px-4 py-2 text-sm">
+              Login
+            </button>
+            <button
+              mat-button
+              routerLink="/signup"
+              routerLinkActive="active"
+              class="btn-primary px-4 py-2 text-sm">
+              Sign Up
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Admin Dashboard Layout -->
+    <div *ngIf="isAdminLoggedIn" class="flex h-screen">
+      <!-- Sidebar -->
+      <aside class="w-64 obsidian-sidebar obsidian-scrollbar">
+        <div class="p-6">
+          <div class="flex items-center space-x-3 mb-8">
+            <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
+              <mat-icon class="text-white text-lg">admin_panel_settings</mat-icon>
+            </div>
+            <span class="text-heading text-xl font-semibold">Admin Panel</span>
+          </div>
+
+          <nav class="space-y-2">
+            <a
+              routerLink="/admin/dashboard"
+              routerLinkActive="active"
+              class="nav-item">
+              <mat-icon>dashboard</mat-icon>
+              <span>Dashboard</span>
+            </a>
+            <a
+              routerLink="/admin/task"
+              routerLinkActive="active"
+              class="nav-item">
+              <mat-icon>add_task</mat-icon>
+              <span>Create Task</span>
+            </a>
+            <button
+              (click)="logout()"
+              class="nav-item w-full text-left">
+              <mat-icon>logout</mat-icon>
+              <span>Logout</span>
+            </button>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 overflow-hidden">
+        <div class="h-full overflow-y-auto obsidian-scrollbar p-6">
+          <router-outlet></router-outlet>
+        </div>
+      </main>
+    </div>
+
+    <!-- Employee Dashboard Layout -->
+    <div *ngIf="isEmployeeLoggedIn" class="flex h-screen">
+      <!-- Sidebar -->
+      <aside class="w-64 obsidian-sidebar obsidian-scrollbar">
+        <div class="p-6">
+          <div class="flex items-center space-x-3 mb-8">
+            <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
+              <mat-icon class="text-white text-lg">person</mat-icon>
+            </div>
+            <span class="text-heading text-xl font-semibold">Employee Portal</span>
+          </div>
+
+          <nav class="space-y-2">
+            <a
+              routerLink="/employee/dashboard"
+              routerLinkActive="active"
+              class="nav-item">
+              <mat-icon>dashboard</mat-icon>
+              <span>Dashboard</span>
+            </a>
+            <button
+              (click)="logout()"
+              class="nav-item w-full text-left">
+              <mat-icon>logout</mat-icon>
+              <span>Logout</span>
+            </button>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 overflow-hidden">
+        <div class="h-full overflow-y-auto obsidian-scrollbar p-6">
+          <router-outlet></router-outlet>
+        </div>
+      </main>
+    </div>
+
+    <!-- Landing Page Content (when not logged in) -->
+    <main *ngIf="!isEmployeeLoggedIn && !isAdminLoggedIn" class="pt-20">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

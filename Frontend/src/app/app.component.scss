@@ -1,0 +1,84 @@
+
+// Obsidian-Todoist App Layout Styles
+.app-container {
+  min-height: 100vh;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+// Top navigation for landing page
+nav {
+  backdrop-filter: blur(12px);
+  background: rgba(15, 23, 42, 0.8);
+  border-bottom: 1px solid #334155;
+}
+
+// Sidebar navigation styles
+.nav-item {
+  color: #94a3b8;
+  padding: 12px 16px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: #334155;
+  color: #e2e8f0;
+  transform: translateX(4px);
+}
+
+.nav-item.active {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border-left: 3px solid #ef4444;
+  margin-left: -16px;
+  padding-left: 29px;
+}
+
+.nav-item mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+// Content area
+.designer-content {
+  position: relative;
+  z-index: 2;
+}
+
+// Scrollbar styling
+.obsidian-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #0f172a;
+}
+
+.obsidian-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.obsidian-scrollbar::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.obsidian-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+.obsidian-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+

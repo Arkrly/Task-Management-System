@@ -1,0 +1,118 @@
+<div class="landing-page">
+  <!-- Hero Section with Obsidian-inspired Design -->
+  <section class="hero-section min-h-screen flex items-center justify-center relative overflow-hidden px-6">
+    <div class="hero-content max-w-6xl mx-auto text-center relative z-10">
+      <!-- Main Hero Content -->
+      <div class="animate-fade-in">
+        <div class="mb-8">
+          <div class="inline-flex items-center px-4 py-2 bg-obsidian-800 border border-obsidian-600 rounded-full mb-8">
+            <mat-icon class="text-primary-500 mr-2 text-sm">new_releases</mat-icon>
+            <span class="text-text-secondary text-sm">New: Advanced Task Analytics</span>
+          </div>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-bold text-heading mb-8 leading-tight">
+          Task Management
+          <br>
+          <span class="text-primary-500">Reimagined</span>
+        </h1>
+
+        <p class="text-xl md:text-2xl text-body mb-12 max-w-3xl mx-auto leading-relaxed">
+          Experience the perfect blend of Obsidian's elegance and Todoist's productivity.
+          Organize, prioritize, and accomplish more with our intuitive dark-themed interface.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <button class="btn-primary px-8 py-4 text-lg flex items-center gap-3">
+            <mat-icon>rocket_launch</mat-icon>
+            <span>Get Started Free</span>
+          </button>
+          <button class="btn-secondary px-8 py-4 text-lg flex items-center gap-3">
+            <mat-icon>play_circle</mat-icon>
+            <span>Watch Demo</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center mb-16 animate-slide-up">
+        <h2 class="text-4xl md:text-5xl font-bold text-heading mb-6">
+          Everything You Need
+        </h2>
+        <p class="text-xl text-body max-w-3xl mx-auto">
+          Powerful features designed for modern teams who value both aesthetics and functionality
+        </p>
+      </div>
+
+      <!-- Features Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="obsidian-card p-8 animate-scale-in group"
+             *ngFor="let feature of features; let i = index"
+             [style.animation-delay]="(i * 0.1) + 's'">
+
+          <!-- Icon -->
+          <div class="mb-6">
+            <div class="w-12 h-12 bg-primary-500/10 border border-primary-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary-500/20 transition-colors duration-300">
+              <mat-icon class="text-primary-500 text-2xl">{{ feature.icon }}</mat-icon>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <h3 class="text-xl font-semibold text-heading mb-4">
+            {{ feature.title }}
+          </h3>
+          <p class="text-body leading-relaxed">
+            {{ feature.description }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center animate-slide-up" *ngFor="let stat of stats; let i = index" [style.animation-delay]="(i * 0.1) + 's'">
+          <div class="obsidian-card p-6">
+            <div class="text-primary-500 text-3xl md:text-4xl font-bold mb-2">{{ stat.number }}</div>
+            <div class="text-muted text-sm md:text-base">{{ stat.label }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section py-20 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="obsidian-card p-12 animate-fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold text-heading mb-6">
+          Ready to Transform Your Workflow?
+        </h2>
+        <p class="text-xl text-body mb-8 max-w-2xl mx-auto">
+          Join thousands of teams who have already made the switch to a more elegant and efficient task management experience.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button routerLink="/signup" class="btn-primary px-8 py-4 text-lg flex items-center gap-3 justify-center">
+            <mat-icon>person_add</mat-icon>
+            <span>Start Free Trial</span>
+          </button>
+          <button routerLink="/login" class="btn-secondary px-8 py-4 text-lg flex items-center gap-3 justify-center">
+            <mat-icon>login</mat-icon>
+            <span>Sign In</span>
+          </button>
+        </div>
+
+        <div class="mt-8 text-muted text-sm">
+          <p>No credit card required • 14-day free trial • Cancel anytime</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

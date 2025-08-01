@@ -1,0 +1,369 @@
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use '@angular/material' as mat;
+
+// Tailwind CSS imports
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// Import custom utilities
+@import 'tailwind-utilities.scss';
+
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.core();
+
+// Obsidian-Todoist Theme Variables
+:root {
+  // Obsidian-inspired dark colors
+  --obsidian-bg: #0f172a;
+  --obsidian-surface: #1e293b;
+  --obsidian-card: #334155;
+  --obsidian-border: #475569;
+
+  // Todoist-inspired accent colors
+  --primary: #ef4444;
+  --primary-dark: #dc2626;
+  --accent: #f97316;
+  --accent-dark: #ea580c;
+
+  // Status colors
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
+
+  // Text colors
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+
+  // Background and surfaces
+  --background: var(--obsidian-bg);
+  --surface: var(--obsidian-surface);
+  --card: var(--obsidian-card);
+  --border: var(--obsidian-border);
+}
+
+// Define the theme using Obsidian-style dark theme
+$my-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$red-palette,
+    tertiary: mat.$orange-palette,
+  ),
+  typography: (
+    brand-family: 'Inter, "Segoe UI", system-ui, sans-serif',
+    plain-family: 'Inter, "Segoe UI", system-ui, sans-serif',
+  ),
+  density: (
+    scale: 0,
+  )
+));
+
+// Include theme styles for core and each component used in your app.
+html {
+  @include mat.all-component-themes($my-theme);
+  @include mat.typography-hierarchy($my-theme);
+}
+
+/* Global Obsidian-Todoist Theme Styles */
+
+// Import Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Global Material Design overrides for modern look
+.mat-mdc-card {
+  background: var(--surface) !important;
+  color: var(--on-surface) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid var(--border);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.mat-mdc-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  transform: translateY(-2px);
+}
+
+.mat-mdc-form-field {
+  .mdc-text-field--filled {
+    background-color: var(--surface) !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--border) !important;
+  }
+
+  .mdc-text-field--outlined {
+    border-radius: 8px !important;
+
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: var(--border) !important;
+    }
+  }
+}
+
+.mat-mdc-raised-button {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.mat-mdc-raised-button:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-1px);
+}
+
+.mat-mdc-button {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.mat-mdc-icon-button {
+  border-radius: 8px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.mat-mdc-icon-button:hover {
+  background-color: var(--hover) !important;
+}
+
+// Status-specific styles
+.status-chip {
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-completed {
+  background-color: var(--success);
+  color: white;
+}
+
+.status-pending {
+  background-color: var(--warning);
+  color: white;
+}
+
+.status-overdue {
+  background-color: var(--error);
+  color: white;
+}
+
+.status-in-progress {
+  background-color: var(--info);
+  color: white;
+}
+
+// Priority styles
+.priority-high {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.priority-medium {
+  color: var(--warning);
+  font-weight: 500;
+}
+
+.priority-low {
+  color: var(--success);
+  font-weight: 500;
+}
+
+// Utility classes
+.text-primary { color: var(--primary); }
+.text-secondary { color: var(--secondary); }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-error { color: var(--error); }
+.text-info { color: var(--info); }
+
+.bg-surface { background-color: var(--surface); }
+.bg-background { background-color: var(--background); }
+
+// Scrollbar styling
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--on-surface);
+}
+
+// Animation classes
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// Obsidian-style Dark Background
+.designer-background {
+  min-height: 100vh;
+  background: var(--obsidian-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.designer-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 25px 25px, rgba(239, 68, 68, 0.03) 1px, transparent 0),
+    radial-gradient(circle at 75px 75px, rgba(249, 115, 22, 0.02) 1px, transparent 0);
+  background-size: 50px 50px, 100px 100px;
+  pointer-events: none;
+}
+
+.designer-background::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(239, 68, 68, 0.01) 50%, transparent 100%),
+    linear-gradient(0deg, transparent 0%, rgba(249, 115, 22, 0.01) 50%, transparent 100%);
+  background-size: 200px 200px, 300px 300px;
+  animation: float 40s linear infinite;
+  pointer-events: none;
+}
+
+// Minimal floating elements for subtle texture
+.designer-shapes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.designer-shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.02);
+  animation: float 8s ease-in-out infinite;
+}
+
+.designer-shape:nth-child(1) {
+  width: 40px;
+  height: 40px;
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.designer-shape:nth-child(2) {
+  width: 60px;
+  height: 60px;
+  top: 60%;
+  right: 15%;
+  animation-delay: 3s;
+}
+
+.designer-shape:nth-child(3) {
+  width: 30px;
+  height: 30px;
+  bottom: 20%;
+  left: 20%;
+  animation-delay: 6s;
+}
+
+.designer-shape:nth-child(4) {
+  width: 50px;
+  height: 50px;
+  top: 10%;
+  right: 30%;
+  animation-delay: 1.5s;
+}
+
+// Content overlay to ensure readability
+.designer-content {
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(0px);
+}
+
+// Glassmorphism effect for cards/containers
+.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// Import custom Tailwind utilities after all base styles
+@import './tailwind-utilities.scss';

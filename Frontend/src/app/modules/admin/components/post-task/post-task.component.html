@@ -1,0 +1,57 @@
+<div class="container">
+  <h2>Create New Task</h2>
+
+  <form [formGroup]="taskForm" (ngSubmit)="postTask()" class="form-container">
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Task Title</mat-label>
+      <input matInput type="text" placeholder="Enter a descriptive task title" formControlName="title" />
+      <mat-hint align="end">Provide a clear and concise task title</mat-hint>
+      <mat-error *ngIf="taskForm.get('title')?.hasError('required')">Task title is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Task Description</mat-label>
+      <textarea matInput rows="4" placeholder="Describe the task requirements and objectives" formControlName="description"></textarea>
+      <mat-hint align="end">Provide detailed task requirements and context</mat-hint>
+      <mat-error *ngIf="taskForm.get('description')?.hasError('required')">Task description is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Due Date</mat-label>
+      <input matInput [matDatepicker]="dueDatePicker" placeholder="Select deadline" formControlName="dueDate" />
+      <mat-datepicker-toggle matSuffix [for]="dueDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #dueDatePicker></mat-datepicker>
+      <mat-hint align="end">Choose when this task should be completed</mat-hint>
+      <mat-error *ngIf="taskForm.get('dueDate')?.hasError('required')">Due date is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Priority Level</mat-label>
+      <mat-select formControlName="priority" placeholder="Select task priority">
+        <mat-option *ngFor="let priority of listOfPriorities" [value]="priority">
+          {{ priority.label }}
+        </mat-option>
+      </mat-select>
+      <mat-hint align="end">Set the urgency level for this task</mat-hint>
+      <mat-error *ngIf="taskForm.get('priority')?.hasError('required')">Priority level is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Assign Employee</mat-label>
+      <mat-select formControlName="employeeId" placeholder="Select responsible employee">
+        <mat-option *ngFor="let employee of listOfEmployees" [value]="employee.id">
+          {{ employee.name }}
+        </mat-option>
+      </mat-select>
+      <mat-hint align="end">Choose who will be responsible for this task</mat-hint>
+      <mat-error *ngIf="taskForm.get('employeeId')?.hasError('required')">Employee assignment is required</mat-error>
+    </mat-form-field>
+
+    <div class="button-container">
+      <button mat-raised-button type="submit" [disabled]="taskForm.invalid">
+        <mat-icon>add_task</mat-icon>
+        Create Task
+      </button>
+    </div>
+  </form>
+</div>
